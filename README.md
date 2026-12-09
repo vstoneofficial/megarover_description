@@ -3,23 +3,16 @@
 ![](images/mega3_description.png)
 
 ## 準備
-Ubuntu 24.04にROS 2 JazzyとGazebo Harmonicをインストールしてから、ワークスペースに本パッケージと`vs_rover_options_description`を配置してビルドします。
-以下は`~/ros2_ws`に配置する手順です。
-既にクローン済みのリポジトリがある場合、その`git clone`は省略してください。
+
+ROS 2 Jazzy（Ubuntu 24.04）を使用します。`megarover_description` は、[`megarover3_ros2`](https://github.com/vstoneofficial/megarover3_ros2/tree/jazzy) のサブモジュールとして取得します。
+
+`vs_rover_options_description` が未取得の場合は、ROS 2 Jazzyの環境を読み込んだ端末で、ワークスペースの `src` フォルダーにクローンしてください。詳細は [vs_rover_options_description](https://github.com/vstoneofficial/vs_rover_options_description) を参照してください。
 
 ```bash
-source "$(dpkg-query -L ros-jazzy-ros-workspace | awk '/\/setup\.bash$/ {print; exit}')"
-mkdir -p ~/ros2_ws/src
-cd ~/ros2_ws/src
-git clone --branch jazzy https://github.com/vstoneofficial/megarover_description.git megarover_description
-git clone --branch jazzy https://github.com/vstoneofficial/vs_rover_options_description.git vs_rover_options_description
-cd ~/ros2_ws
-rosdep install --from-paths src --ignore-src --rosdistro jazzy -y
-colcon build --symlink-install --packages-select vs_rover_options_description megarover_description
-source install/setup.bash
+git clone -b "$ROS_DISTRO" https://github.com/vstoneofficial/vs_rover_options_description.git
 ```
 
-以降のコマンドは、`~/ros2_ws`で実行してください。
+ワークスペースのビルドは製品の取扱説明書に従ってください。起動コマンドを実行する前に、ワークスペースの `install/setup.bash` を読み込んでください。シミュレーションにはGazebo Harmonicを使用します。
 
 1. 対応するオプション
    - LRF TG30
